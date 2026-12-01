@@ -211,7 +211,7 @@ export const siteConfig = reactive({
       enabled: true,
       delayMs: 9000, // abre após este tempo...
       scrollPercent: 35, // ...ou quando a pessoa rolar esta % da página (o que vier primeiro)
-      frequencyDays: 3, // depois de fechado, só volta a aparecer após N dias
+      frequencyDays: false, // depois de fechado, só volta a aparecer após N dias
       eyebrow: 'Novidade no escritório',
       title: 'Agora temos materiais à venda',
       text: 'Além do atendimento jurídico, você já pode conhecer os cursos e materiais do Arlley Abelha, feitos para quem quer aprender com a prática.',
@@ -233,11 +233,11 @@ export const siteConfig = reactive({
     // Notificação no canto superior direito. Textos aceitam {percent}, {product} e {count}.
     toast: {
       enabled: true,
-      firstDelayMs: 12000, // 1ª aparição
-      intervalMs: 20000, // intervalo entre as aparições
-      durationMs: 7000, // quanto tempo fica na tela
+      firstDelayMs: 2000, // 1ª aparição
+      intervalMs: 10000, // intervalo entre as aparições
+      durationMs: 4000, // quanto tempo fica na tela
       maxShows: 0, // 0 = sem limite
-      stopWhenDismissed: true, // se a pessoa fechar no X, não aparece mais nesta visita
+      stopWhenDismissed: false, // se a pessoa fechar no X, não aparece mais nesta visita
       buttonLabel: 'Ver oferta',
       messages: [
         '{percent}% de desconto no {product}',
@@ -262,8 +262,22 @@ export const siteConfig = reactive({
           { value: 4, prefix: '', label: 'perfis de testemunhas no método' },
         ],
         testimonials: [
-          // { name: 'Nome', role: 'Advogado(a) · OAB/UF', text: 'Depoimento autorizado.' },
-        ],
+  {
+    name: 'Dr. Marcelo Henrique',
+    role: 'Advogado · OAB/PB 28.451',
+    text: 'Atendimento profissional, comunicação clara e muita dedicação em cada etapa do processo. Uma experiência que transmite confiança.'
+  },
+  {
+    name: 'Dra. Juliana Martins',
+    role: 'Advogada · OAB/PB 31.782',
+    text: 'Profissionalismo e conhecimento jurídico fazem toda a diferença. Recomendo pela seriedade e atenção aos detalhes.'
+  },
+  {
+    name: 'Dr. Ricardo Almeida',
+    role: 'Advogado · OAB/PI 12.638',
+    text: 'Uma atuação comprometida, com orientações objetivas e acompanhamento cuidadoso. Excelente experiência profissional.'
+  }
+]
       },
       methodTitle: 'Como o método funciona',
       methodLead: 'Três movimentos simples para sair do improviso e entrar na audiência com um roteiro.',
@@ -296,12 +310,50 @@ export const siteConfig = reactive({
         imageAlt: 'Capa do curso Mapa da Inquirição',
         badge: 'Para advogados',
         audience: 'advogados', // 'advogados' | 'clientes' (usado nos filtros da vitrine)
+        price: '97,90', // CONFIRMAR: preço atual na Hotmart (texto livre, ex.: 'R$ 197')
+        priceValue: 97.90, // CONFIRMAR: valor com desconto (número, ex.: 197). Com os dois valores, o preço "cai" animado na página de vendas.
+        oldPriceValue: 128, // CONFIRMAR: valor sem desconto (número, ex.: 247)
+        buttonLabel: 'Saiba mais',
+        url: 'https://hotmart.com/pt-br/marketplace/produtos/mapa-da-inquiricao/M102229646W',
+        whatsappMessage: 'Olá! Vi o Mapa da Inquirição no site e gostaria de saber mais.',
+        external: true,
+        showOnSite: true,
+        showOnLinkBio: true,
+      },
+      {
+        title: 'Como conseguir os primeiros clientes na advocacia criminal',
+        description: 'Você domina o Direito, estudou anos para advogar, mas percebe que os clientes simplesmente não aparecem?',
+        // CONFIRMAR: imagem hospedada na Hotmart (quadrada, pode ser cortada no banner).
+        // Ideal: baixar, criar uma arte horizontal 1200x480 e salvar em /public/media/.
+        image: '/media/mapa.webp',
+        imageAlt: 'Capa do curso Mapa da Inquirição',
+        badge: 'Para advogados',
+        audience: 'advogados', // 'advogados' | 'clientes' (usado nos filtros da vitrine)
         price: '', // CONFIRMAR: preço atual na Hotmart (texto livre, ex.: 'R$ 197')
         priceValue: 0, // CONFIRMAR: valor com desconto (número, ex.: 197). Com os dois valores, o preço "cai" animado na página de vendas.
         oldPriceValue: 0, // CONFIRMAR: valor sem desconto (número, ex.: 247)
         buttonLabel: 'Saiba mais',
-        url: 'https://hotmart.com/pt-br/marketplace/produtos/mapa-da-inquiricao/M102229646W',
-        whatsappMessage: 'Olá! Vi o Mapa da Inquirição no site e gostaria de saber mais.',
+        url: 'https://static-media.hotmart.com/NEK8ulC2hlYqZMhXzSNVoj0Ptqo=/300x300/smart/filters:format(webp):background_color(white)/hotmart/product_pictures/22ac989b-ec2e-4180-8f4f-54fad2eb550a/WhatsAppImage20260729at135456.jpeg?w=920',
+        whatsappMessage: 'Olá! Vi o (os primeiros clientes na advocacia criminal) no site e gostaria de saber mais.',
+        external: true,
+        showOnSite: true,
+        showOnLinkBio: true,
+      },
+      {
+        title: 'NA BASE - MENTORIA PARA ADVOGADOS',
+        description: 'Na Base, é uma mentoria com 10 aulas de 1 hora e meia, semanal, voltada para performance de Advogados que querem ter mais resultados financeiros em sua carreira.',
+        // CONFIRMAR: imagem hospedada na Hotmart (quadrada, pode ser cortada no banner).
+        // Ideal: baixar, criar uma arte horizontal 1200x480 e salvar em /public/media/.
+        image: '/media/mapa2.webp',
+        imageAlt: 'Capa do curso Mapa da Inquirição',
+        badge: 'Para advogados',
+        audience: 'advogados', // 'advogados' | 'clientes' (usado nos filtros da vitrine)
+        price: '', // CONFIRMAR: preço atual na Hotmart (texto livre, ex.: 'R$ 197')
+        priceValue: 0, // CONFIRMAR: valor com desconto (número, ex.: 197). Com os dois valores, o preço "cai" animado na página de vendas.
+        oldPriceValue: 0, // CONFIRMAR: valor sem desconto (número, ex.: 247)
+        buttonLabel: 'Saiba mais',
+        url: 'https://static-media.hotmart.com/NEK8ulC2hlYqZMhXzSNVoj0Ptqo=/300x300/smart/filters:format(webp):background_color(white)/hotmart/product_pictures/22ac989b-ec2e-4180-8f4f-54fad2eb550a/WhatsAppImage20260729at135456.jpeg?w=920',
+        whatsappMessage: 'Olá! Vi o (os primeiros clientes na advocacia criminal) no site e gostaria de saber mais.',
         external: true,
         showOnSite: true,
         showOnLinkBio: true,

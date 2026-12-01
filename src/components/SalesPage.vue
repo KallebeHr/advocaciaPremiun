@@ -524,7 +524,7 @@ h1, h2, h3 { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; l
 .sp-tests li { padding: 26px; border-radius: 16px; background: #fff; border: 1px solid #e6dfd3; }
 .sp-tests i { font-size: 2rem; color: var(--color-secondary); }
 .sp-tests p { margin: 4px 0 16px; line-height: 1.8; color: #3b4448; }
-.sp-tests footer { display: grid; font-size: .84rem; color: #6b6259; }
+.sp-tests footer { display: grid; font-size: .84rem; color: #6b6259; background: #8524244e; padding: 1rem; border-radius: 20px;}
 .sp-tests strong { color: var(--color-text); }
 .sp-others { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
 .sp-other { overflow: hidden; border-radius: 16px; background: #fff; border: 1px solid #e6dfd3; display: grid; transition: transform .3s, box-shadow .3s; }
