@@ -289,7 +289,7 @@ export const siteConfig = reactive({
       ],
       offerTitle: 'Condição especial para você começar agora',
       offerNote: 'O acesso e o pagamento são feitos com segurança pela Hotmart.',
-      guarantee: '', // CONFIRMAR: política de garantia/reembolso da Hotmart (deixe vazio para não exibir)
+      guarantee: 'Garantia de 7 dias', // CONFIRMAR: política de garantia/reembolso da Hotmart (deixe vazio para não exibir)
       faqTitle: 'Perguntas frequentes',
       faq: [
         { question: 'Para quem é o Mapa da Inquirição?', answer: 'Para advogados e advogadas que atuam em audiências e querem conduzir a inquirição de testemunhas com mais método.' },
